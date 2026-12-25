@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "background": "p:background",
+          "foreground": "p:primary",
+          "leading_diamond": "<p:primary,transparent>\u256d\u2500</>\ue0b2",
+          "style": "diamond",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} \ue0b1",
+          "type": "os"
+        },
+        {
+          "background": "p:background",
+          "foreground": "p:primary",
+          "options": {
+            "always_enabled": true,
+            "style": "austin",
+            "threshold": 500
+          },
+          "style": "powerline",
+          "template": " {{ .FormattedMs }} \ue0b1",
+          "type": "executiontime"
+        },
+        {
+          "background": "p:background",
+          "foreground": "p:accent",
+          "style": "plain",
+          "template": " \uf0e7 ",
+          "type": "root"
+        },
+        {
+          "background": "p:background",
+          "foreground": "p:primary",
+          "trailing_diamond": "\ue0c6",
+          "options": {
+            "style": "full"
+          },
+          "style": "diamond",
+          "template": " {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "background": "p:background",
+          "foreground": "p:git",
+          "style": "plain",
+          "template": " {{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }}  {{ .Working.String }}{{ end }}{{ if and (.Staging.Changed) (.Working.Changed) }} |{{ end }}{{ if .Staging.Changed }}  {{ .Staging.String }}{{ end }} ",
+          "type": "git"
+        },
+        {
+          "background": "p:background",
+          "foreground": "p:accent",
+          "foreground_templates": [
+            "{{ if eq \"Full\" .State.String }}p:background{{ end }}",
+            "{{ if eq \"Charging\" .State.String }}p:accent{{ end }}",
+            "{{ if eq \"Discharging\" .State.String }}p:primary{{ end }}"
+          ],
+          "options": {
+            "charged_icon": "\uf240 ",
+            "charging_icon": "\ueb2d ",
+            "discharging_icon": "\ueb2d "
+          },
+          "style": "powerline",
+          "template": " {{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }} \ue0b1",
+          "type": "battery"
+        },
+        {
+          "background": "p:background",
+          "background_templates": [
+            "{{ if gt .Code 0 }}p:alert{{ end }}"
+          ],
+          "foreground": "p:primary",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:background{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "diamond",
+          "template": " {{ if gt .Code 0 }}\uf00d {{ reason .Code }}{{ else }}\uf00c{{ end }} ",
+          "trailing_diamond": "\ue0b4",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "p:background",
+          "foreground": "p:primary",
+          "leading_diamond": "\ue0b6",
+          "style": "diamond",
+          "template": " {{ if .SSHSession }}\ueba9 {{ end }}{{ .UserName }}@{{ .HostName }} <p:primary>\ue0b3</> ",
+          "type": "session"
+        },
+        {
+          "background": "p:background",
+          "foreground": "p:primary",
+          "options": {
+            "time_format": "15:04:05, _2"
+          },
+          "style": "diamond",
+          "template": "{{ .CurrentDate | date .Format }} \uf073 ",
+          "trailing_diamond": "\ue0b4",
+          "type": "time"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "background": "p:primary",
+          "foreground": "p:background",
+          "style": "diamond",
+          "leading_diamond": "\u2570\u2500\ue0b6",
+          "template": "\u03bb",
+          "trailing_diamond": "\ue0b4",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "palette": {
+    "background": "#3D0C0C",
+    "primary": "#E53935",
+    "git": "#FF6B5E",
+    "accent": "#FF3B30",
+    "alert": "#FF3B30"
+  },
+  "version": 4
+}
