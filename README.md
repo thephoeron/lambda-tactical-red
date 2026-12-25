@@ -1,6 +1,6 @@
 # lambda-tactical-red
 
-A tactical red [Oh My Posh][omp] theme with a λ prompt, for late-night coding
+A tactical red [Oh My Posh][omp] theme with a λ prompt, for late-night Lisp Hacking
 sessions.
 
 ![Two prompts in shades of red: after a successful command, and after a failed one, which ends in a solid bright-red ERROR block](preview.png)
